@@ -68,3 +68,11 @@ class InspectInputTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_empty_input_file_is_reported(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_csv(self.valid_frame().iloc[0:0], directory)
+            report, errors = inspect_input(path)
+
+        self.assertEqual(report["rows"], 0)
+        self.assertTrue(any("no transaction rows" in error for error in errors))
