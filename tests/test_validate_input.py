@@ -105,3 +105,14 @@ def test_unsupported_file_extension_is_rejected(self):
             path.write_text("not a supported data file", encoding="utf-8")
             with self.assertRaises(ValueError):
                 inspect_input(path)
+
+def test_cancellation_invoice_prefix_is_case_sensitive(self):
+        frame = self.valid_frame()
+        frame.loc[0, "InvoiceNo"] = "c102"
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_csv(frame, directory)
+            report, errors = inspect_input(path)
+
+        self.assertEqual(errors, [])
+        self.assertEqual(report["cancellation_invoices"], 1)
