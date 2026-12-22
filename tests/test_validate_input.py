@@ -76,3 +76,14 @@ def test_empty_input_file_is_reported(self):
 
         self.assertEqual(report["rows"], 0)
         self.assertTrue(any("no transaction rows" in error for error in errors))
+
+def test_duplicate_rows_are_counted_in_quality_report(self):
+        frame = self.valid_frame()
+        frame = pd.concat([frame, frame.iloc[[0]]], ignore_index=True)
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_csv(frame, directory)
+            report, errors = inspect_input(path)
+
+        self.assertEqual(errors, [])
+        self.assertEqual(report["duplicate_rows"], 1)
