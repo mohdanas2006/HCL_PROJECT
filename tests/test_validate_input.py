@@ -87,3 +87,14 @@ def test_duplicate_rows_are_counted_in_quality_report(self):
 
         self.assertEqual(errors, [])
         self.assertEqual(report["duplicate_rows"], 1)
+
+def test_missing_customer_ids_are_counted(self):
+        frame = self.valid_frame()
+        frame.loc[0, "CustomerID"] = None
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_csv(frame, directory)
+            report, errors = inspect_input(path)
+
+        self.assertEqual(errors, [])
+        self.assertEqual(report["missing_customer_ids"], 1)
