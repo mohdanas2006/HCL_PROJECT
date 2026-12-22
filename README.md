@@ -211,3 +211,11 @@ rfm-project/
 ├── README.md                           # Master project documentation
 └── requirements.txt                    # Python environment specifications
 ```
+
+## 9. Additional Project Documentation
+
+- [Data dictionary](docs/data-dictionary.md)
+- [RFM scoring methodology](docs/methodology.md)
+- [Reproducibility guide](docs/reproducibility.md)
+
+A GitHub Actions workflow compiles the Python modules on pushes and pull requests to `main`. The full analysis still requires the source data file and should be executed locally using the commands above.
