@@ -98,3 +98,10 @@ def test_missing_customer_ids_are_counted(self):
 
         self.assertEqual(errors, [])
         self.assertEqual(report["missing_customer_ids"], 1)
+
+def test_unsupported_file_extension_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "transactions.txt"
+            path.write_text("not a supported data file", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                inspect_input(path)
